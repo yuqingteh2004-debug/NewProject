@@ -1,0 +1,2 @@
+serviceClass: org.unitime.timetable.gwt.services.LimitAndProjectionSnapshotService
+path: 3DD2A44843FA118A205DF429F0AF4B1E.gwt.rpc

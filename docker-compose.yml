@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  unitime-db:
+    image: mysql:8.0
+    container_name: unitime_mysql
+    ports:
+      - "33060:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: unitime_db
+  unitime-web:
+    image: tomcat:9.0-jdk11-openjdk
+    container_name: unitime_tomcat
+    ports:
+      - "8888:8080"
+    environment:
+      - TZ=Asia/Kuala_Lumpur
+    volumes:
+      - ./tomcat/webapps:/usr/local/tomcat/webapps

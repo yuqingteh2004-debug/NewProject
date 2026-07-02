@@ -1,0 +1,7 @@
+# Module unitime
+# RPC service class, partial path of RPC policy file
+org.unitime.timetable.gwt.services.SectioningService, 1D15812792AB57565A6E0283AEE62BBC.gwt.rpc
+org.unitime.timetable.gwt.services.ReservationService, 9B85334E47C5798867D1140604724738.gwt.rpc
+org.unitime.timetable.gwt.services.CurriculaService, 7DE277321386981FC2D2ABC2A63DA933.gwt.rpc
+org.unitime.timetable.gwt.command.client.GwtRpcService, EEAF08519BB9ED2B92C1B936FFE0AC9C.gwt.rpc
+org.unitime.timetable.gwt.services.LimitAndProjectionSnapshotService, 3DD2A44843FA118A205DF429F0AF4B1E.gwt.rpc

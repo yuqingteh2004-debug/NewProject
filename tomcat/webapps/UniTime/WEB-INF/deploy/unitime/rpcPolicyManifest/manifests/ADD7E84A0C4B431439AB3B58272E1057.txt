@@ -1,0 +1,2 @@
+serviceClass: org.unitime.timetable.gwt.command.client.GwtRpcService
+path: EEAF08519BB9ED2B92C1B936FFE0AC9C.gwt.rpc

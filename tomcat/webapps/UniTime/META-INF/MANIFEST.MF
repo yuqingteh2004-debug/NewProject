@@ -1,0 +1,5 @@
+Manifest-Version: 1.0
+Ant-Version: Apache Ant 1.9.3
+Created-By: 17.0.19+10 (MacPorts)
+Timetabling-Version: 4.9_bld135
+

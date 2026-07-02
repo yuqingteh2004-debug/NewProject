@@ -1,0 +1,2 @@
+serviceClass: org.unitime.timetable.gwt.services.ReservationService
+path: 9B85334E47C5798867D1140604724738.gwt.rpc

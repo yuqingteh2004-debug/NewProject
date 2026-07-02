@@ -1,0 +1,2 @@
+serviceClass: org.unitime.timetable.gwt.services.CurriculaService
+path: 7DE277321386981FC2D2ABC2A63DA933.gwt.rpc
