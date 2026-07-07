@@ -2,84 +2,73 @@
 @section('title', 'Dashboard')
 @section('content')
 
-{{-- METRICS --}}
-<div class="grid grid-cols-4 gap-4 mb-6">
-    <div class="bg-white rounded-xl border border-gray-200 p-4">
-        <div class="text-xs text-gray-500 mb-1">Total teachers</div>
-        <div class="text-3xl font-bold text-gray-800">48</div>
-        <div class="text-xs text-red-500 mt-1"><i class="fas fa-circle text-red-400"></i> 4 absent today</div>
-    </div>
-    <div class="bg-white rounded-xl border border-gray-200 p-4">
-        <div class="text-xs text-gray-500 mb-1">Classes</div>
-        <div class="text-3xl font-bold text-gray-800">24</div>
-        <div class="text-xs text-gray-400 mt-1">6 year levels</div>
-    </div>
-    <div class="bg-white rounded-xl border border-gray-200 p-4">
-        <div class="text-xs text-gray-500 mb-1">Relief today</div>
-        <div class="text-3xl font-bold text-gray-800">7</div>
-        <div class="text-xs text-amber-500 mt-1"><i class="fas fa-clock"></i> 3 pending approval</div>
-    </div>
-    <div class="bg-white rounded-xl border border-gray-200 p-4">
-        <div class="text-xs text-gray-500 mb-1">Leave requests</div>
-        <div class="text-3xl font-bold text-gray-800">2</div>
-        <div class="text-xs text-amber-500 mt-1">Pending KP approval</div>
-    </div>
+<div class="mb-6">
+    <h2 class="text-xl font-bold text-slate-900">Admin Dashboard</h2>
+    <p class="text-sm text-slate-500">Monitor daily timetable, leave, and relief operations.</p>
 </div>
 
-<div class="grid grid-cols-2 gap-5">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    @foreach([
+        ['label' => 'Total Teachers', 'value' => '48', 'note' => '4 absent today', 'tone' => 'rose'],
+        ['label' => 'Classes', 'value' => '24', 'note' => '6 year levels', 'tone' => 'slate'],
+        ['label' => 'Relief Today', 'value' => '7', 'note' => '3 pending approval', 'tone' => 'amber'],
+        ['label' => 'Leave Requests', 'value' => '2', 'note' => 'Pending KP approval', 'tone' => 'indigo'],
+    ] as $card)
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">{{ $card['label'] }}</p>
+            <p class="text-3xl font-bold text-slate-900 mt-2">{{ $card['value'] }}</p>
+            <p class="text-xs mt-1
+                @if($card['tone'] === 'rose') text-rose-500
+                @elseif($card['tone'] === 'amber') text-amber-500
+                @elseif($card['tone'] === 'indigo') text-indigo-500
+                @else text-slate-400 @endif">
+                {{ $card['note'] }}
+            </p>
+        </div>
+    @endforeach
+</div>
 
-    {{-- RELIEF ALERTS --}}
-    <div class="bg-white rounded-xl border border-gray-200 p-5">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
         <div class="flex items-center justify-between mb-4">
-            <h2 class="text-sm font-semibold text-gray-800">Today's relief alerts</h2>
-            <span class="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-medium">3 pending</span>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">Today&apos;s Relief Alerts</h3>
+            <span class="text-xs bg-amber-100 text-amber-800 px-2.5 py-1 rounded-md font-bold">3 pending</span>
         </div>
 
         @foreach([
-            ['period'=>3,'class'=>'4A','subject'=>'Mathematics','absent'=>'Pn. Siti Rahimah','relief'=>'En. Hafiz'],
-            ['period'=>5,'class'=>'2B','subject'=>'English','absent'=>'Mr. David Lim','relief'=>'Pn. Aida'],
-            ['period'=>6,'class'=>'6C','subject'=>'Science','absent'=>'En. Rajan','relief'=>'Pn. Kavitha'],
-        ] as $r)
-        <div class="border-l-4 border-amber-400 bg-amber-50 rounded-r-lg p-3 mb-3">
-            <div class="text-sm font-semibold text-gray-800">Period {{ $r['period'] }} — {{ $r['class'] }} {{ $r['subject'] }}</div>
-            <div class="text-xs text-gray-500 mt-0.5">Absent: {{ $r['absent'] }} &nbsp;|&nbsp; Suggested: {{ $r['relief'] }}</div>
-            <div class="flex gap-2 mt-2">
-                <a href="/relief/approve/{{ $r['period'] }}" class="text-xs bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-md">Approve</a>
-                <a href="/relief" class="text-xs bg-white border border-gray-300 text-gray-600 px-3 py-1 rounded-md hover:bg-gray-50">Reassign</a>
+            ['period' => 3, 'class' => '4A', 'subject' => 'Mathematics', 'absent' => 'Pn. Siti Rahimah', 'relief' => 'En. Hafiz'],
+            ['period' => 5, 'class' => '2B', 'subject' => 'English', 'absent' => 'Mr. David Lim', 'relief' => 'Pn. Aida'],
+            ['period' => 6, 'class' => '6C', 'subject' => 'Science', 'absent' => 'En. Rajan', 'relief' => 'Pn. Kavitha'],
+        ] as $relief)
+            <div class="border border-slate-200 rounded-xl p-4 mb-3 hover:bg-slate-50/70 transition">
+                <div class="text-sm font-semibold text-slate-900">Period {{ $relief['period'] }} - {{ $relief['class'] }} {{ $relief['subject'] }}</div>
+                <div class="text-xs text-slate-500 mt-1">Absent: {{ $relief['absent'] }} | Suggested: {{ $relief['relief'] }}</div>
+                <a href="/relief" class="inline-flex mt-3 text-xs bg-indigo-600 text-white px-3 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition">Manage Relief</a>
             </div>
-        </div>
         @endforeach
-    </div>
+    </section>
 
-    {{-- ABSENT TEACHERS --}}
-    <div class="bg-white rounded-xl border border-gray-200 p-5">
-        <h2 class="text-sm font-semibold text-gray-800 mb-4">Absent teachers today</h2>
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4">Absent Teachers Today</h3>
         @foreach([
-            ['name'=>'Pn. Siti Rahimah','subject'=>'Mathematics','type'=>'Medical Leave','status'=>'absent'],
-            ['name'=>'Mr. David Lim','subject'=>'English','type'=>'Personal Leave','status'=>'absent'],
-            ['name'=>'En. Rajan','subject'=>'Science','type'=>'Official Duty','status'=>'duty'],
-            ['name'=>'Pn. Norzila','subject'=>'Malay','type'=>'Professional Dev','status'=>'training'],
-        ] as $t)
-        <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-full bg-red-100 text-red-700 text-xs font-semibold flex items-center justify-center">
-                    {{ strtoupper(substr($t['name'],0,1)).strtoupper(substr(explode(' ',$t['name'])[1]??'x',0,1)) }}
-                </div>
+            ['name' => 'Pn. Siti Rahimah', 'subject' => 'Mathematics', 'type' => 'Medical Leave', 'status' => 'absent'],
+            ['name' => 'Mr. David Lim', 'subject' => 'English', 'type' => 'Emergency Leave', 'status' => 'absent'],
+            ['name' => 'En. Rajan', 'subject' => 'Science', 'type' => 'Education Leave', 'status' => 'duty'],
+            ['name' => 'Pn. Norzila', 'subject' => 'Malay', 'type' => 'Annual Leave', 'status' => 'training'],
+        ] as $teacher)
+            <div class="flex items-center justify-between py-3 border-b border-slate-100 last:border-0">
                 <div>
-                    <div class="text-sm font-medium text-gray-800">{{ $t['name'] }}</div>
-                    <div class="text-xs text-gray-400">{{ $t['subject'] }} — {{ $t['type'] }}</div>
+                    <div class="text-sm font-semibold text-slate-900">{{ $teacher['name'] }}</div>
+                    <div class="text-xs text-slate-500">{{ $teacher['subject'] }} - {{ $teacher['type'] }}</div>
                 </div>
+                <span class="text-xs px-2.5 py-1 rounded-md font-bold capitalize
+                    @if($teacher['status'] === 'absent') bg-rose-100 text-rose-800
+                    @elseif($teacher['status'] === 'duty') bg-amber-100 text-amber-800
+                    @else bg-indigo-100 text-indigo-800 @endif">
+                    {{ $teacher['status'] }}
+                </span>
             </div>
-            @if($t['status']==='absent')
-                <span class="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full">Absent</span>
-            @elseif($t['status']==='duty')
-                <span class="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">On duty</span>
-            @else
-                <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">Training</span>
-            @endif
-        </div>
         @endforeach
-    </div>
-
+    </section>
 </div>
 @endsection

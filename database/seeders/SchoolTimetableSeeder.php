@@ -6,6 +6,7 @@ use Illuminate\Database\Seeder;
 use App\Models\Room;
 use App\Models\Teacher;
 use App\Models\SchoolClass;
+use App\Models\Timetable;
 
 class SchoolTimetableSeeder extends Seeder
 {
@@ -17,22 +18,78 @@ class SchoolTimetableSeeder extends Seeder
         $room3 = Room::create(['room_number' => 'Science Lab 1', 'capacity' => 40]);
 
         // 2. Create Teachers
-        $teacher1 = Teacher::create(['staff_id' => 'T001', 'name' => 'Cikgu Ahmad', 'email' => 'ahmad@school.edu.my']);
-        $teacher2 = Teacher::create(['staff_id' => 'T002', 'name' => 'Teacher Tan', 'email' => 'tan@school.edu.my']);
+        $teacher1 = Teacher::create([
+            'staff_id' => 'T001',
+            'name' => 'Cikgu Ahmad',
+            'email' => 'ahmad@school.edu.my',
+            'subject' => 'Science',
+            'role' => 'teacher'
+        ]);
+        $teacher2 = Teacher::create([
+            'staff_id' => 'T002',
+            'name' => 'Teacher Tan',
+            'email' => 'tan@school.edu.my',
+            'subject' => 'Science',
+            'role' => 'teacher'
+        ]);
 
         // 3. Create Weekly Subjects/Classes
-        SchoolClass::create([
-            'class_name' => 'Standard 4 Mathematics',
+        $scienceClass = SchoolClass::create([
+            'class_code' => '4A-SCI',
+            'class_name' => 'Standard 4A',
+            'level' => '4',
             'teacher_id' => $teacher1->id,
             'room_id' => $room1->id,
-            'number_of_slots' => 6
+            'student_count' => 35,
+            'subject' => 'Science',
+            'assigned_day' => 'Monday',
+            'assigned_time' => '10:30',
         ]);
 
-        SchoolClass::create([
-            'class_name' => 'Standard 4 Science',
+        $secondScienceClass = SchoolClass::create([
+            'class_code' => '4B-SCI',
+            'class_name' => 'Standard 4B',
+            'level' => '4',
             'teacher_id' => $teacher2->id,
             'room_id' => $room3->id,
-            'number_of_slots' => 4   
+            'student_count' => 35,
+            'subject' => 'Science',
+            'assigned_day' => 'Tuesday',
+            'assigned_time' => '10:30',
         ]);
+
+        Timetable::firstOrCreate(
+            [
+                'class_id' => $scienceClass->id,
+                'teacher_id' => $teacher1->id,
+                'day' => 'Monday',
+                'period' => 5,
+            ],
+            [
+                'room_id' => $room1->id,
+                'subject' => 'Science',
+                'start_time' => '10:30',
+                'end_time' => '11:10',
+                'status' => 'active',
+                'generated_by' => 'seed',
+            ]
+        );
+
+        Timetable::firstOrCreate(
+            [
+                'class_id' => $secondScienceClass->id,
+                'teacher_id' => $teacher2->id,
+                'day' => 'Tuesday',
+                'period' => 5,
+            ],
+            [
+                'room_id' => $room3->id,
+                'subject' => 'Science',
+                'start_time' => '10:30',
+                'end_time' => '11:10',
+                'status' => 'active',
+                'generated_by' => 'seed',
+            ]
+        );
     }
 }

@@ -15,6 +15,11 @@
             </div>
         </div>
         <div class="flex items-center gap-4">
+            <nav class="hidden sm:flex items-center gap-1 mr-2">
+                <a href="/timetable" class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-3 py-2 rounded-lg">Timetable</a>
+                <a href="/leave" class="text-xs font-semibold text-slate-600 hover:bg-slate-100 px-3 py-2 rounded-lg transition">Leave</a>
+                <a href="/relief" class="text-xs font-semibold text-slate-600 hover:bg-slate-100 px-3 py-2 rounded-lg transition">My Relief</a>
+            </nav>
             <span class="text-sm font-medium text-slate-600">Instructor: {{ Auth::user()->name }}</span>
             <form action="/logout" method="POST">
                 @csrf
@@ -40,17 +45,26 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-sm">
-                    @forelse($classes as $class)
+                    @forelse(($entries ?? collect()) as $entry)
+                        <tr class="hover:bg-slate-50/70 transition">
+                            <td class="p-4 font-semibold text-slate-900">{{ $entry->schoolClass->class_name ?? 'Class' }}</td>
+                            <td class="p-4 text-slate-600">{{ $entry->subject }}</td>
+                            <td class="p-4"><span class="bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-md text-xs font-semibold">{{ $entry->day }}</span></td>
+                            <td class="p-4 font-mono font-medium text-slate-800">P{{ $entry->period }} {{ \Carbon\Carbon::parse($entry->start_time)->format('H:i') }}</td>
+                        </tr>
+                    @empty
+                        @forelse(($classes ?? collect()) as $class)
                         <tr class="hover:bg-slate-50/70 transition">
                             <td class="p-4 font-semibold text-slate-900">{{ $class->class_name }}</td>
-                            <td class="p-4 text-slate-600">{{ $class->subject_name ?? 'Core Syllabus Module' }}</td>
+                            <td class="p-4 text-slate-600">{{ $class->subject ?? 'Subject' }}</td>
                             <td class="p-4"><span class="bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-md text-xs font-semibold">{{ $class->assigned_day }}</span></td>
                             <td class="p-4 font-mono font-medium text-slate-800">{{ $class->assigned_time }}</td>
                         </tr>
-                    @empty
+                        @empty
                         <tr>
-                            <td colspan="4" class="text-center py-12 text-slate-400 font-medium">No verified active schedule structures map to your account token identifier.</td>
+                            <td colspan="4" class="text-center py-12 text-slate-400 font-medium">No timetable assigned to you yet.</td>
                         </tr>
+                        @endforelse
                     @endforelse
                 </tbody>
             </table>

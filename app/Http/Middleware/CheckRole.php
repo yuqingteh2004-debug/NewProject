@@ -9,14 +9,15 @@ use Symfony\Component\HttpFoundation\Response;
 
 class CheckRole
 {
-    public function handle(Request $request, Closure $next, string $role): Response
+    public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         if (!Auth::check()) {
             return redirect('/login')->with('error', 'Please login to access this portal.');
         }
 
-        if (Auth::user()->role !== $role) {
-            abort(403, 'Access Denied: Your role does not have permission to view this panel.');
+        // Check if user's role is in the allowed roles
+        if (!in_array(Auth::user()->role, $roles)) {
+            abort(403, 'Access Denied: Your role does not have permission for this action.');
         }
 
         return $next($request);

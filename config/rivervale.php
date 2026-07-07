@@ -21,35 +21,31 @@ return [
 
     // Leave Categories
     'leave_types' => [
-        'medical' => [
-            'name' => 'Medical Leave',
-            'requires_certificate' => true,
-            'min_days' => 0,
-        ],
-        'personal' => [
-            'name' => 'Personal Leave',
+        'annual' => [
+            'name' => 'Annual Leave',
             'requires_certificate' => false,
-            'min_days' => 1,
-        ],
-        'professional' => [
-            'name' => 'Professional Development',
-            'requires_certificate' => true,
-            'min_days' => 1,
-        ],
-        'official' => [
-            'name' => 'Official Duty',
-            'requires_certificate' => true,
-            'min_days' => 1,
-        ],
-        'compassionate' => [
-            'name' => 'Compassionate Leave',
-            'requires_certificate' => true,
             'min_days' => 1,
         ],
         'emergency' => [
             'name' => 'Emergency Leave',
             'requires_certificate' => false,
             'min_days' => 0,
+        ],
+        'medical' => [
+            'name' => 'Medical Leave',
+            'requires_certificate' => true,
+            'min_days' => 0,
+        ],
+        'education' => [
+            'name' => 'Education Leave',
+            'requires_certificate' => true,
+            'min_days' => 1,
+        ],
+        'maternity' => [
+            'name' => 'Maternity Leave (98 days)',
+            'requires_certificate' => true,
+            'min_days' => 1,
+            'max_days' => 98,
         ],
     ],
 

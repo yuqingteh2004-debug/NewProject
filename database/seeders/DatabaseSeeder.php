@@ -15,6 +15,8 @@ class DatabaseSeeder extends Seeder
         // This tells Laravel to run your primary school data script!
         $this->call([
             SchoolTimetableSeeder::class,
+            UserSeeder::class,
+            ReliefScenarioSeeder::class,
         ]);
     }
 }

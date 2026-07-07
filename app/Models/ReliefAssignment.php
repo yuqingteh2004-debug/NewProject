@@ -14,7 +14,8 @@ class ReliefAssignment extends Model
 
     protected $fillable = [
         'timetable_id', 'absent_teacher_id', 'relief_teacher_id',
-        'date', 'reason', 'status', 'relief_count_this_week', 'notes'
+        'date', 'reason', 'status', 'relief_count_this_week', 'notes',
+        'assigned_by', 'assigned_at', 'completed_at'
     ];
 
     protected $casts = [

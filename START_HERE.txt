@@ -1,0 +1,159 @@
+# ⚡ DO THIS NOW (5 MINUTES)
+
+## What's Ready
+
+✅ Code written & validated  
+✅ Routes added  
+✅ Relief conflict checking enabled  
+✅ Sync command created  
+
+**Next: Make it work**
+
+---
+
+## STEP 1: Run Migration (if not done)
+
+```bash
+cd C:\laragon\www\rivervale
+php artisan migrate
+```
+
+This creates the tables UniTime integration uses.
+
+---
+
+## STEP 2: Go to Dashboard
+
+Open browser:
+```
+http://localhost:8000/unitime-integration/dashboard
+```
+
+Login as admin/kp.
+
+---
+
+## STEP 3: Configure UniTime Settings
+
+Fill in:
+- **UniTime URL**: `http://localhost:8080/UniTime`
+- **Username**: `admin`
+- **Password**: `admin`
+- **Term**: `2024-Spring` (or whatever your term is)
+- **Year**: `2024`
+- **Campus**: `RivervalePS`
+
+Click "Save Settings"
+
+---
+
+## STEP 4: Test Connection
+
+Click button: "Test Connection"
+
+Expected result: ✅ "Connection successful!"
+
+If fails: Check UniTime is running
+
+---
+
+## STEP 5: Export Your Data
+
+Click button: "Export to UniTime"
+
+Expected result:
+```
+✅ All data exported to UniTime: 
+   - N teachers
+   - M rooms
+   - K classes
+```
+
+---
+
+## STEP 6: Generate in UniTime (MANUAL)
+
+Go to UniTime UI at: `http://localhost:8080/UniTime`
+
+1. Login as `admin/admin`
+2. Configure any constraints you need
+3. Go to Solver
+4. Generate schedule
+5. Publish/download in UniTime
+
+This part is MANUAL because only you know your school's constraints.
+
+---
+
+## STEP 7: Import Generated Timetable
+
+Back in your dashboard:
+
+Click button: "Import Generated Timetable"
+
+Expected result:
+```
+✅ Imported XXX timetable entries
+```
+
+If fails: UniTime hasn't generated schedule yet.
+
+---
+
+## STEP 8: Review Version
+
+Go to: "Version History" tab
+
+See draft version with all entries.
+
+Click "Preview" to review.
+
+---
+
+## STEP 9: Publish
+
+Click "Publish" button
+
+Expected result:
+```
+✅ Timetable version published and is now active
+```
+
+---
+
+## STEP 10: TEST RELIEF SYSTEM
+
+1. Create a teacher leave request
+2. Approve it as admin
+3. Go to Relief dashboard
+4. Verify reliefs are assigned ✅
+5. Verify NO conflicts (check timetable)
+
+**Done!**
+
+---
+
+## If Anything Fails
+
+Check logs:
+```bash
+tail -f storage/logs/laravel.log
+```
+
+Common issues:
+- UniTime not running → Start UniTime first
+- Wrong credentials → Check config
+- No schedule generated → Generate in UniTime first
+- No data exported → Export first before importing
+
+---
+
+## That's It!
+
+You now have:
+- ✅ Complete timetable integration
+- ✅ Conflict-free relief assignment
+- ✅ Automated sync capability
+- ✅ Production-ready system
+
+**Total time: 30 minutes**

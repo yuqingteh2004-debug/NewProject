@@ -2,37 +2,51 @@
 @section('title', 'Notifications')
 @section('content')
 
-<div class="bg-white rounded-xl border border-gray-200 p-5 max-w-2xl">
-    <div class="flex items-center justify-between mb-5">
-        <h2 class="text-sm font-semibold text-gray-800">All notifications</h2>
-        <span class="text-xs bg-red-100 text-red-700 px-2.5 py-1 rounded-full font-medium">5 new</span>
+<div class="mb-6">
+    <h2 class="text-xl font-bold text-slate-900">Notifications</h2>
+    <p class="text-sm text-slate-500">Live updates from leave approvals, uncovered periods, and relief assignments.</p>
+</div>
+
+<section class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs max-w-3xl">
+    <div class="px-5 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Live System Updates</h3>
+        <span class="text-xs bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-md font-bold">{{ $unreadCount ?? 0 }} unread</span>
     </div>
 
-    @foreach([
-        ['color'=>'bg-red-500','title'=>'Pn. Siti Rahimah submitted medical leave','desc'=>'Relief auto-generated for 3 periods today.','time'=>'Today, 6:45am','new'=>true],
-        ['color'=>'bg-red-500','title'=>'Relief assignment pending approval','desc'=>'Period 3 — 4A Mathematics needs your approval.','time'=>'Today, 7:31am','new'=>true],
-        ['color'=>'bg-amber-500','title'=>'Workload cap warning — En. Hafiz','desc'=>'En. Hafiz has 2 relief periods this week. Cap is 3 — 1 remaining.','time'=>'Today, 7:31am','new'=>true],
-        ['color'=>'bg-red-500','title'=>'Period 5 relief pending','desc'=>'2B English — Mr. David Lim absent. Suggested: Pn. Aida.','time'=>'Today, 8:00am','new'=>true],
-        ['color'=>'bg-red-500','title'=>'Period 6 relief pending','desc'=>'6C Science — En. Rajan on duty. Suggested: Pn. Kavitha.','time'=>'Today, 8:00am','new'=>true],
-        ['color'=>'bg-green-500','title'=>'Timetable Week 26 published','desc'=>'Push notification sent to all 48 teachers successfully.','time'=>'Yesterday, 4:00pm','new'=>false],
-        ['color'=>'bg-blue-500','title'=>'Leave request pending — Pn. Norzila','desc'=>'Professional Development, 24–25 Jun 2026. Awaiting KP approval.','time'=>'Yesterday, 2:15pm','new'=>false],
-        ['color'=>'bg-green-500','title'=>'Timetable generation completed','desc'=>'Week 26 timetable generated successfully. 0 conflicts detected.','time'=>'Mon, 9:00am','new'=>false],
-    ] as $n)
-    <div class="flex gap-4 py-4 border-b border-gray-100 last:border-0 {{ $n['new'] ? 'bg-blue-50 -mx-5 px-5' : '' }}">
-        <div class="mt-1.5 shrink-0">
-            <div class="w-2.5 h-2.5 rounded-full {{ $n['color'] }} {{ !$n['new'] ? 'opacity-30' : '' }}"></div>
-        </div>
-        <div class="flex-1">
-            <div class="text-sm font-medium text-gray-800 {{ $n['new'] ? '' : 'opacity-60' }}">{{ $n['title'] }}</div>
-            <div class="text-xs text-gray-500 mt-0.5">{{ $n['desc'] }}</div>
-            <div class="text-xs text-gray-400 mt-1">{{ $n['time'] }}</div>
-        </div>
-        @if($n['new'])
-        <div class="shrink-0">
-            <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">New</span>
-        </div>
-        @endif
+    <div class="divide-y divide-slate-100">
+        @forelse($notifications as $notification)
+            <article class="flex gap-4 p-5 {{ $notification->read_at ? '' : 'bg-indigo-50/40' }}">
+                <div class="mt-1.5 shrink-0">
+                    <div class="w-2.5 h-2.5 rounded-full
+                        @if($notification->severity === 'danger') bg-rose-500
+                        @elseif($notification->severity === 'warning') bg-amber-500
+                        @elseif($notification->severity === 'success') bg-emerald-500
+                        @else bg-indigo-500 @endif
+                        {{ $notification->read_at ? 'opacity-30' : '' }}"></div>
+                </div>
+                <div class="flex-1">
+                    <h4 class="text-sm font-semibold text-slate-900 {{ $notification->read_at ? 'opacity-70' : '' }}">{{ $notification->title }}</h4>
+                    <p class="text-xs text-slate-500 mt-1">{{ $notification->message }}</p>
+                    <p class="text-xs text-slate-400 mt-1">{{ $notification->created_at->diffForHumans() }}</p>
+                </div>
+                <div class="shrink-0 flex flex-col items-end gap-2">
+                    @if(!$notification->read_at)
+                        <span class="text-xs bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-md font-bold">New</span>
+                    @endif
+                    @if($notification->action_url)
+                        <a href="{{ $notification->action_url }}" class="text-xs text-indigo-700 font-semibold hover:underline">Open</a>
+                    @endif
+                </div>
+            </article>
+        @empty
+            <div class="text-center py-12 text-slate-400 font-medium">
+                No live notifications yet. New leave and relief activity will appear here.
+            </div>
+        @endforelse
     </div>
-    @endforeach
-</div>
+
+    @if($notifications->hasPages())
+        <div class="p-5 border-t border-slate-100">{{ $notifications->links() }}</div>
+    @endif
+</section>
 @endsection
